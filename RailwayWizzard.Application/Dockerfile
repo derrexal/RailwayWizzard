@@ -5,6 +5,12 @@ WORKDIR /app
 EXPOSE 80
 EXPOSE 5178
 
+# RZD uses the Russian Trusted Root/Sub CA chain. Install the public CA
+# certificates so TLS validation succeeds without disabling verification.
+COPY ["RailwayWizzard.Application/certs/russian_trusted_root_ca.crt", "/usr/local/share/ca-certificates/russian_trusted_root_ca.crt"]
+COPY ["RailwayWizzard.Application/certs/russian_trusted_sub_ca.crt", "/usr/local/share/ca-certificates/russian_trusted_sub_ca.crt"]
+RUN update-ca-certificates
+
 FROM --platform=$BUILDPLATFORM mcr.microsoft.com/dotnet/sdk:7.0 AS build
 ARG BUILD_CONFIGURATION=Release
 WORKDIR /src

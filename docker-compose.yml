@@ -17,6 +17,11 @@ services:
     networks:
       - train_network
     restart: always
+    logging:
+      driver: json-file
+      options:
+        max-size: "50m"
+        max-file: "5"
     environment:
       - DB_CONNECTION_STRING=Host=postgres_db;Port=${POSTGRES_PORT};Database=${POSTGRES_DB};Username=${POSTGRES_USER};Password=${POSTGRES_PASSWORD}
       - ASPNETCORE_ENVIRONMENT=Production
@@ -35,6 +40,11 @@ services:
     networks:
       - train_network
     restart: always
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
 
   bot_service:
     image: ${DOCKER_REGISTRY-}bot_service
@@ -47,3 +57,8 @@ services:
     networks:
       - train_network
     restart: always
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
